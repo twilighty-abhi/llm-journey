@@ -23,12 +23,12 @@ export async function getNotes(): Promise<Note[]> {
 
 export async function getExperiments(): Promise<Experiment[]> {
   const all = await getCollection('experiments', (e) => !e.data.draft);
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || (b.data.order ?? 0) - (a.data.order ?? 0));
 }
 
 /** Experiment number: 1 = oldest. Stable as long as entries are only added going forward. */
 export function expNumber(all: Experiment[], exp: Experiment): string {
-  const oldestFirst = [...all].sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf() || a.id.localeCompare(b.id));
+  const oldestFirst = [...all].sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf() || (a.data.order ?? 0) - (b.data.order ?? 0) || a.id.localeCompare(b.id));
   return String(oldestFirst.findIndex((e) => e.id === exp.id) + 1).padStart(3, '0');
 }
 

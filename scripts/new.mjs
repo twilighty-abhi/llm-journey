@@ -2,7 +2,7 @@
 // Usage:
 //   npm run note -- [--date YYYY-MM-DD] [--title "..."] [--tags a,b] [--models x,y] [--body-file file.md | --body "text"]
 //   npm run experiment -- --title "..." --summary "..." [--slug x] [--status running|worked|mixed|failed]
-//        [--hypothesis "..."] [--verdict "..."] [--tags a,b] [--models x,y] [--link url] [--date YYYY-MM-DD] [--body-file f.md]
+//        [--hypothesis "..."] [--verdict "..."] [--tags a,b] [--models x,y] [--link url] [--order N] [--date YYYY-MM-DD] [--body-file f.md]
 // Notes: if a note for the date already exists, the body is APPENDED (tags/models merged), never overwritten.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,6 +66,7 @@ if (kind === 'note') {
     '---', `title: ${q(args.title)}`, `date: ${date}`, `summary: ${q(args.summary)}`,
     args.hypothesis ? `hypothesis: ${q(args.hypothesis)}` : null,
     args.verdict ? `verdict: ${q(args.verdict)}` : null,
+    args.order ? `order: ${Number(args.order)}` : null,
     `status: ${status}`, `tags: ${arr(list(args.tags))}`, `models: ${arr(list(args.models))}`,
     args.link ? `link: ${q(args.link)}` : null, '---',
   ].filter(Boolean).join('\n');

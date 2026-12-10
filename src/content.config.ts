@@ -24,6 +24,7 @@ const experiments = defineCollection({
     status: z.enum(['running', 'worked', 'mixed', 'failed']).default('running'),
     tags: z.array(z.string()).default([]),
     models: z.array(z.string()).default([]),
+    order: z.number().optional(), // tie-break for experiments on the same date (lower = earlier)
     link: z.string().url().optional(), // repo, demo, or source
     draft: z.boolean().default(false),
   }),
