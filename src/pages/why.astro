@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Share from '../components/Share.astro';
+import { AUTHOR, breadcrumbs, abs } from '../lib/seo';
+
+const site = Astro.site!;
+const jsonLd = [
+  { '@type': 'AboutPage', name: "Why I'm doing this", url: abs('/why/', site), image: abs('/og/why.png', site), author: AUTHOR, inLanguage: 'en' },
+  breadcrumbs(site, [['Home', '/'], ['Why', '/why/']]),
+];
+---
+<Base title="Why" description="Why I started this log: learning how LLMs work, LLM security and privacy, and when small local models are enough." image="/og/why.png" jsonLd={jsonLd}>
+  <h1>Why I'm doing this</h1>
+  <p class="lede">A short note on what this log is for.</p>
+
+  <article class="prose">
+    <p>
+      I started this because I wanted to actually learn how LLMs work internally, not just use them.
+      Using a model every day tells you what it does. It doesn't tell you why, or where it breaks.
+      So this is where I write down what I try, what I expected, and what happened.
+    </p>
+
+    <h2>What I want to find out</h2>
+
+    <h3>How LLMs work inside</h3>
+    <p>What is actually going on between a prompt going in and an answer coming out, and what I can learn by poking at it myself.</p>
+
+    <h3>LLM security and privacy</h3>
+    <p>How big a threat LLM security really is, and to whom. What can go wrong for people when these systems are used, and how much of it is real versus hype.</p>
+
+    <h3>Small models versus frontier models</h3>
+    <p>
+      Are small language models (SLMs) better for some specific tasks? Do we always need a large model,
+      or do we always have to rely on a frontier model? Or can a small local model do the job?
+    </p>
+
+    <h3>Other ML algorithms</h3>
+    <p>Trying out different ML algorithms too, since not every problem needs a language model.</p>
+
+    <h2>How this log works</h2>
+    <ul>
+      <li><a href="/notes/">Daily notes</a> are short entries: what I tried, what I saw, what's next.</li>
+      <li><a href="/experiments/">Experiments</a> are longer write-ups. Each has a hypothesis, what happened, and a verdict. Failures included.</li>
+    </ul>
+    <p>Nothing here is advice. It's what happened when I tried it.</p>
+  </article>
+  <Share title="Why I'm doing this · LLM log" />
+</Base>

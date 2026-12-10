@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Meta from '../../components/Meta.astro';
+import Share from '../../components/Share.astro';
+import { article, breadcrumbs } from '../../lib/seo';
 import { getExperiments, fmtDay, expNumber, STATUS, type Experiment } from '../../lib/log';
 
 export async function getStaticPaths() {
@@ -12,8 +14,15 @@ interface Props { exp: Experiment; no: string }
 const { exp, no } = Astro.props;
 const { title, summary, hypothesis, verdict, status, date, tags, models, link } = exp.data;
 const { Content } = await render(exp);
+const path = `/experiments/${exp.id}/`;
+const image = `/og/experiments/${exp.id}.png`;
+const site = Astro.site!;
+const jsonLd = [
+  article({ site, path, title, description: verdict ? `${summary} ${verdict}` : summary, image, published: date, tags, about: models }),
+  breadcrumbs(site, [['Home', '/'], ['Experiments', '/experiments/'], [title, path]]),
+];
 ---
-<Base title={title} description={summary}>
+<Base title={title} description={verdict ? `${summary} ${verdict}` : summary} image={image} type="article" published={date} tags={tags} jsonLd={jsonLd}>
   <p class="meta" style="margin-top:1.5rem"><a href="/experiments/">← all experiments</a></p>
   <h1><span class="exp-no">#{no}</span>{title}</h1>
   <p class="lede">{summary}</p>
@@ -30,4 +39,5 @@ const { Content } = await render(exp);
     </dl>
   )}
   <article class="prose"><Content /></article>
+  <Share title={`${title} · LLM log`} text={summary} />
 </Base>

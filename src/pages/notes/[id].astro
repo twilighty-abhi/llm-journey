@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import NoteDay from '../../components/NoteDay.astro';
+import Share from '../../components/Share.astro';
+import { article, breadcrumbs } from '../../lib/seo';
+import { toDate } from '../../lib/log';
 import { getNotes, fmtDay, type Note } from '../../lib/log';
 
 export async function getStaticPaths() {
@@ -13,11 +16,21 @@ export async function getStaticPaths() {
 interface Props { note: Note; newer?: Note; older?: Note }
 const { note, newer, older } = Astro.props;
 const label = fmtDay(note.id, { weekday: 'long' });
+const blurb = (note.body ?? '').split('\n').find((l) => l.trim() && !l.startsWith('#'))?.replace(/[*_`\[\]]/g, '').slice(0, 160);
+const pageTitle = note.data.title ? `${note.data.title} (${fmtDay(note.id)})` : label;
+const path = `/notes/${note.id}/`;
+const image = `/og/notes/${note.id}.png`;
+const site = Astro.site!;
+const jsonLd = [
+  article({ site, path, title: pageTitle, description: blurb ?? pageTitle, image, published: toDate(note.id), tags: note.data.tags, about: note.data.models }),
+  breadcrumbs(site, [['Home', '/'], ['Daily notes', '/notes/'], [pageTitle, path]]),
+];
 ---
-<Base title={note.data.title ? `${note.data.title} (${fmtDay(note.id)})` : label}>
+<Base title={pageTitle} description={blurb} image={image} type="article" published={toDate(note.id)} tags={note.data.tags} jsonLd={jsonLd}>
   <p class="meta" style="margin-top:1.5rem"><a href="/notes/">← all notes</a></p>
   <h1>{label}</h1>
   <ol class="log" style="margin-top:1.75rem"><NoteDay note={note} /></ol>
+  <Share title={`${note.data.title ?? 'Daily note'}, ${fmtDay(note.id)} · LLM log`} />
   <nav class="pager" aria-label="Other days">
     <span>{older && <a href={`/notes/${older.id}/`}>← {fmtDay(older.id)}</a>}</span>
     <span>{newer && <a href={`/notes/${newer.id}/`}>{fmtDay(newer.id)} →</a>}</span>

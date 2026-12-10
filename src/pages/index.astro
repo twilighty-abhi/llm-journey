@@ -4,6 +4,7 @@ import Heatmap from '../components/Heatmap.astro';
 import NoteDay from '../components/NoteDay.astro';
 import ExperimentItem from '../components/ExperimentItem.astro';
 import { getNotes, getExperiments, streak, tally, SITE } from '../lib/log';
+import { website } from '../lib/seo';
 
 const notes = await getNotes();
 const experiments = await getExperiments();
@@ -12,9 +13,9 @@ const bench = experiments.filter((e) => e.data.status === 'running');
 const RECENT_DAYS = 3;
 const RECENT_EXPERIMENTS = 3;
 ---
-<Base>
+<Base jsonLd={website(Astro.site!)}>
   <h1>A lab notebook for things I try with LLMs.</h1>
-  <p class="lede">Hypotheses, runs, results, and the failures too. Nothing here is advice, just what happened when I tried it.</p>
+  <p class="lede">Hypotheses, runs, results, and the failures too. Nothing here is advice, just what happened when I tried it. <a href="/why/">Why I'm doing this →</a></p>
 
   <ul class="stats">
     <li><b>{experiments.length}</b><span>experiments</span></li>
@@ -37,7 +38,7 @@ const RECENT_EXPERIMENTS = 3;
 
   <div class="section-title">
     <h2>Daily notes</h2>
-    <a href="/notes/">all {notes.length} →</a>
+    {notes.length > 0 && <a href="/notes/">all {notes.length} →</a>}
   </div>
   {notes.length === 0 ? <p class="empty">No notes yet.</p> : (
     <ol class="log">
@@ -47,7 +48,7 @@ const RECENT_EXPERIMENTS = 3;
 
   <div class="section-title">
     <h2>Experiments</h2>
-    <a href="/experiments/">all {experiments.length} →</a>
+    {experiments.length > 0 && <a href="/experiments/">all {experiments.length} →</a>}
   </div>
   {experiments.length === 0 ? <p class="empty">Nothing run yet.</p> : (
     <ul class="exp-list">

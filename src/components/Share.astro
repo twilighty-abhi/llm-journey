@@ -1,0 +1,47 @@
+---
+// Share row: native share sheet (phones), copy link, and plain links to a few networks.
+// The network links are ordinary anchors, so they work without JavaScript.
+interface Props { title: string; text?: string }
+const { title, text } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+const both = encodeURIComponent(`${title} ${url}`);
+const targets = [
+  { name: 'X', href: `https://twitter.com/intent/tweet?text=${t}&url=${u}` },
+  { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { name: 'WhatsApp', href: `https://wa.me/?text=${both}` },
+  { name: 'Reddit', href: `https://www.reddit.com/submit?url=${u}&title=${t}` },
+  { name: 'Hacker News', href: `https://news.ycombinator.com/submitlink?u=${u}&t=${t}` },
+];
+---
+<div class="share" data-url={url} data-title={title} data-text={text ?? title}>
+  <span class="share-label">share</span>
+  <button type="button" class="chip share-native" hidden>share…</button>
+  <button type="button" class="chip share-copy">copy link</button>
+  {targets.map((s) => (
+    <a class="chip" href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>
+  ))}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.share').forEach((el) => {
+    const { url = '', title = '', text = '' } = el.dataset;
+    const native = el.querySelector<HTMLButtonElement>('.share-native');
+    const copy = el.querySelector<HTMLButtonElement>('.share-copy');
+    if (native && typeof navigator.share === 'function') {
+      native.hidden = false;
+      native.addEventListener('click', () => {
+        navigator.share({ title, text, url }).catch(() => {});
+      });
+    }
+    copy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        copy.textContent = 'copied ✓';
+      } catch {
+        window.prompt('Copy this link', url);
+      }
+      setTimeout(() => { copy.textContent = 'copy link'; }, 2000);
+    });
+  });
+</script>

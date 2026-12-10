@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import ExperimentItem from '../../components/ExperimentItem.astro';
 import { getExperiments } from '../../lib/log';
+import { breadcrumbs } from '../../lib/seo';
 
 const experiments = await getExperiments();
 ---
-<Base title="Experiments" description="Longer write-ups of things tried with LLMs, each with a verdict.">
+<Base title="Experiments" description="Longer write-ups of things tried with LLMs, each with a verdict." jsonLd={breadcrumbs(Astro.site!, [['Home', '/'], ['Experiments', '/experiments/']])}>
   <h1>Experiments</h1>
   <p class="lede">Each one: a hypothesis, what happened, and a verdict. Failures included.</p>
   {experiments.length === 0 ? <p class="empty">Nothing run yet.</p> : (

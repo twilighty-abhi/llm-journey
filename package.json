@@ -12,6 +12,11 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
-    "astro": "^7.5.0"
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.5.0",
+    "satori": "^0.64.3"
   }
 }

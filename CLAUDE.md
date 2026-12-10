@@ -28,7 +28,11 @@ Use a daily note for "here's what I did today". Add an experiment when something
 - Tags: lowercase, hyphenated, reuse existing ones (`grep -h "^tags" src/content -r`). Models: names as the user wrote them.
 - Experiment `status`: `running` (still going), `worked`, `mixed`, `failed`. `verdict` is one line.
 - Images: put files in `public/img/` and reference as `![alt](/img/name.png)`. Code blocks need a language fence.
-- Delete the `sample` entries once real ones exist (they are tagged `sample`).
+
+## Automatic on every build (no action needed when adding entries)
+
+- Social share card (`/og/...png`), Open Graph/Twitter tags, JSON-LD, sitemap, `robots.txt`, `llms.txt` and `llms-full.txt` are all generated from the content. A new entry gets its own card and sitemap entry automatically.
+- Keep `summary` (experiments) and the first line of a note meaningful: they become the search/social description.
 
 ## Frontmatter reference
 

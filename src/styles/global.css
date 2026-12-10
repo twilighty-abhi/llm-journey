@@ -167,3 +167,10 @@ a.chip:hover { color: var(--accent); border-color: var(--accent); }
 html[data-theme='light'] { color-scheme: light; }
 .theme-toggle { font: inherit; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
 .theme-toggle:hover { color: var(--text); }
+
+/* Share row */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 2.5rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.share-label { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-right: 0.35rem; }
+.share button.chip { font: inherit; font-family: var(--mono); font-size: 0.72rem; background: none; cursor: pointer; }
+.share button.chip:hover { color: var(--accent); border-color: var(--accent); }
+.share [hidden] { display: none; }

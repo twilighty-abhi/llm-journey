@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import NoteDay from '../../components/NoteDay.astro';
 import { getNotes, fmtDay, type Note } from '../../lib/log';
+import { breadcrumbs } from '../../lib/seo';
 
 const notes = await getNotes();
 const months = new Map<string, Note[]>();
@@ -10,7 +11,7 @@ for (const n of notes) {
   months.set(key, [...(months.get(key) ?? []), n]);
 }
 ---
-<Base title="Daily notes" description="Every daily note, newest first.">
+<Base title="Daily notes" description="Every daily note, newest first." jsonLd={breadcrumbs(Astro.site!, [['Home', '/'], ['Daily notes', '/notes/']])}>
   <h1>Daily notes</h1>
   <p class="lede">{notes.length} {notes.length === 1 ? 'day' : 'days'} logged, newest first.</p>
   {[...months].map(([month, days]) => (
