@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "check:pii": "node scripts/check-pii.mjs",
+    "prebuild": "node scripts/check-pii.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
