@@ -9,8 +9,8 @@ const notes = await getNotes();
 const experiments = await getExperiments();
 const t = tally(experiments);
 const bench = experiments.filter((e) => e.data.status === 'running');
-const RECENT_DAYS = 7;
-const RECENT_EXPERIMENTS = 4;
+const RECENT_DAYS = 3;
+const RECENT_EXPERIMENTS = 3;
 ---
 <Base>
   <h1>A lab notebook for things I try with LLMs.</h1>
@@ -36,22 +36,22 @@ const RECENT_EXPERIMENTS = 4;
   )}
 
   <div class="section-title">
-    <h2>Experiments</h2>
-    {experiments.length > RECENT_EXPERIMENTS && <a href="/experiments/">all {experiments.length} →</a>}
-  </div>
-  {experiments.length === 0 ? <p class="empty">Nothing run yet.</p> : (
-    <ul class="exp-list">
-      {experiments.slice(0, RECENT_EXPERIMENTS).map((exp) => <ExperimentItem exp={exp} all={experiments} />)}
-    </ul>
-  )}
-
-  <div class="section-title">
     <h2>Daily notes</h2>
-    {notes.length > RECENT_DAYS && <a href="/notes/">all {notes.length} days →</a>}
+    <a href="/notes/">all {notes.length} →</a>
   </div>
   {notes.length === 0 ? <p class="empty">No notes yet.</p> : (
     <ol class="log">
       {notes.slice(0, RECENT_DAYS).map((note) => <NoteDay note={note} />)}
     </ol>
+  )}
+
+  <div class="section-title">
+    <h2>Experiments</h2>
+    <a href="/experiments/">all {experiments.length} →</a>
+  </div>
+  {experiments.length === 0 ? <p class="empty">Nothing run yet.</p> : (
+    <ul class="exp-list">
+      {experiments.slice(0, RECENT_EXPERIMENTS).map((exp) => <ExperimentItem exp={exp} all={experiments} />)}
+    </ul>
   )}
 </Base>
