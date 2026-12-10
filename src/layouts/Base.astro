@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/log';
+
+interface Props { title?: string; description?: string }
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.author}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/notes/', label: 'notes' },
+  { href: '/experiments/', label: 'experiments' },
+  { href: '/tags/', label: 'tags' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+    <meta name="theme-color" content="#1f2024" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-head">
+        <a class="brand" href="/">llm.abhiramnj.com</a>
+        <nav aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" id="theme-toggle">light</button>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="site-foot meta">
+        <span>{SITE.author} · hypotheses, runs, results</span>
+        <span><a href="/rss.xml">rss</a> · <a href="https://abhiramnj.com">abhiramnj.com</a></span>
+      </footer>
+    </div>
+    <script is:inline>
+      const btn = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const sync = () => { btn.textContent = root.dataset.theme === 'light' ? 'dark' : 'light'; };
+      sync();
+      btn.addEventListener('click', () => {
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        if (next === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    </script>
+  </body>
+</html>

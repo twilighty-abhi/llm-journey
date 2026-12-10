@@ -1,0 +1,20 @@
+---
+import { heatmap, fmtDay, type Note } from '../lib/log';
+
+interface Props { notes: Note[] }
+const cols = heatmap(Astro.props.notes);
+---
+<div class="heat" role="img" aria-label="Days with a note over the last year">
+  {cols.map((col) => (
+    <div class="week">
+      {col.map((c) =>
+        c.level > 0 ? (
+          <a class={`l${c.level}`} href={`/notes/${c.day}/`} title={`${fmtDay(c.day)} · ${c.words} words`} />
+        ) : (
+          <i class={c.future ? 'future' : undefined} title={fmtDay(c.day)} />
+        )
+      )}
+    </div>
+  ))}
+</div>
+<div class="heat-legend meta"><span>each square is a day</span><span>darker = wrote more</span></div>

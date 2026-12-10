@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNotes, getExperiments, allTags } from '../../lib/log';
+
+const tags = allTags(await getNotes(), await getExperiments());
+---
+<Base title="Tags">
+  <h1>Tags</h1>
+  {tags.length === 0 ? <p class="empty">No tags yet.</p> : (
+    <ul class="chips">
+      {tags.map(([tag, n]) => <li><a class="chip" href={`/tags/${tag}/`}>#{tag} · {n}</a></li>)}
+    </ul>
+  )}
+</Base>

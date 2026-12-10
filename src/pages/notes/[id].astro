@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteDay from '../../components/NoteDay.astro';
+import { getNotes, fmtDay, type Note } from '../../lib/log';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note, i) => ({
+    params: { id: note.id },
+    props: { note, newer: notes[i - 1], older: notes[i + 1] },
+  }));
+}
+interface Props { note: Note; newer?: Note; older?: Note }
+const { note, newer, older } = Astro.props;
+const label = fmtDay(note.id, { weekday: 'long' });
+---
+<Base title={note.data.title ? `${note.data.title} (${fmtDay(note.id)})` : label}>
+  <p class="meta" style="margin-top:1.5rem"><a href="/notes/">← all notes</a></p>
+  <h1>{label}</h1>
+  <ol class="log" style="margin-top:1.75rem"><NoteDay note={note} /></ol>
+  <nav class="pager" aria-label="Other days">
+    <span>{older && <a href={`/notes/${older.id}/`}>← {fmtDay(older.id)}</a>}</span>
+    <span>{newer && <a href={`/notes/${newer.id}/`}>{fmtDay(newer.id)} →</a>}</span>
+  </nav>
+</Base>

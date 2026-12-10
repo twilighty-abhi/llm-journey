@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Heatmap from '../components/Heatmap.astro';
+import NoteDay from '../components/NoteDay.astro';
+import ExperimentItem from '../components/ExperimentItem.astro';
+import { getNotes, getExperiments, streak, tally, SITE } from '../lib/log';
+
+const notes = await getNotes();
+const experiments = await getExperiments();
+const t = tally(experiments);
+const bench = experiments.filter((e) => e.data.status === 'running');
+const RECENT_DAYS = 7;
+const RECENT_EXPERIMENTS = 4;
+---
+<Base>
+  <h1>A lab notebook for things I try with LLMs.</h1>
+  <p class="lede">Hypotheses, runs, results, and the failures too. Nothing here is advice, just what happened when I tried it.</p>
+
+  <ul class="stats">
+    <li><b>{experiments.length}</b><span>experiments</span></li>
+    <li><b>{t.worked}/{t.mixed}/{t.failed}</b><span>worked / mixed / failed</span></li>
+    <li><b>{notes.length}</b><span>days logged</span></li>
+    <li><b>{streak(notes)}</b><span>day streak</span></li>
+  </ul>
+  <Heatmap notes={notes} />
+
+  {bench.length > 0 && (
+    <section class="bench" aria-label="Currently running">
+      <h2>On the bench now</h2>
+      <ul>
+        {bench.map((e) => (
+          <li><a href={`/experiments/${e.id}/`}>{e.data.title}</a> <span>— {e.data.hypothesis ?? e.data.summary}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="section-title">
+    <h2>Experiments</h2>
+    {experiments.length > RECENT_EXPERIMENTS && <a href="/experiments/">all {experiments.length} →</a>}
+  </div>
+  {experiments.length === 0 ? <p class="empty">Nothing run yet.</p> : (
+    <ul class="exp-list">
+      {experiments.slice(0, RECENT_EXPERIMENTS).map((exp) => <ExperimentItem exp={exp} all={experiments} />)}
+    </ul>
+  )}
+
+  <div class="section-title">
+    <h2>Daily notes</h2>
+    {notes.length > RECENT_DAYS && <a href="/notes/">all {notes.length} days →</a>}
+  </div>
+  {notes.length === 0 ? <p class="empty">No notes yet.</p> : (
+    <ol class="log">
+      {notes.slice(0, RECENT_DAYS).map((note) => <NoteDay note={note} />)}
+    </ol>
+  )}
+</Base>

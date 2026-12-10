@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import { getExperiments, fmtDay, expNumber, STATUS, type Experiment } from '../../lib/log';
+
+export async function getStaticPaths() {
+  const all = await getExperiments();
+  return all.map((exp) => ({ params: { id: exp.id }, props: { exp, no: expNumber(all, exp) } }));
+}
+interface Props { exp: Experiment; no: string }
+const { exp, no } = Astro.props;
+const { title, summary, hypothesis, verdict, status, date, tags, models, link } = exp.data;
+const { Content } = await render(exp);
+---
+<Base title={title} description={summary}>
+  <p class="meta" style="margin-top:1.5rem"><a href="/experiments/">← all experiments</a></p>
+  <h1><span class="exp-no">#{no}</span>{title}</h1>
+  <p class="lede">{summary}</p>
+  <div class="exp-meta" style="margin-bottom:1.5rem">
+    <span class={`status ${status}`}>{STATUS[status]}</span>
+    <time class="meta" datetime={date.toISOString().slice(0, 10)}>{fmtDay(date)}</time>
+    <Meta tags={tags} models={models} />
+    {link && <a class="chip" href={link}>link ↗</a>}
+  </div>
+  {(hypothesis || verdict) && (
+    <dl class="record">
+      {hypothesis && <><dt>Hypothesis</dt><dd>{hypothesis}</dd></>}
+      {verdict && <><dt>Result</dt><dd>{verdict}</dd></>}
+    </dl>
+  )}
+  <article class="prose"><Content /></article>
+</Base>

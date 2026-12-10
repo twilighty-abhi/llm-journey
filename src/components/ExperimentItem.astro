@@ -1,0 +1,20 @@
+---
+import Meta from './Meta.astro';
+import { fmtDay, expNumber, STATUS, type Experiment } from '../lib/log';
+
+interface Props { exp: Experiment; all: Experiment[] }
+const { exp, all } = Astro.props;
+const { title, summary, verdict, status, date, tags, models } = exp.data;
+---
+<li class="exp">
+  <div class="exp-top">
+    <h3><span class="exp-no">#{expNumber(all, exp)}</span><a href={`/experiments/${exp.id}/`}>{title}</a></h3>
+    <span class={`status ${status}`}>{STATUS[status]}</span>
+  </div>
+  <p>{summary}</p>
+  {verdict && <p class="verdict"><b>result</b>{verdict}</p>}
+  <div class="exp-meta">
+    <time class="meta" datetime={date.toISOString().slice(0, 10)}>{fmtDay(date)}</time>
+    <Meta tags={tags} models={models} />
+  </div>
+</li>

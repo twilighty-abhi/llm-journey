@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Meta from './Meta.astro';
+import { fmtDay, weekday, type Note } from '../lib/log';
+
+interface Props { note: Note }
+const { note } = Astro.props;
+const { Content } = await render(note);
+const { title, tags, models } = note.data;
+---
+<li class="day" id={note.id}>
+  <div class="day-date">
+    <a href={`/notes/${note.id}/`}>
+      <time datetime={note.id}>{fmtDay(note.id, { year: undefined })}</time>
+      <small>{weekday(note.id)} {note.id.slice(0, 4)}</small>
+    </a>
+  </div>
+  <article class="day-body">
+    {title && <h3 class="day-title">{title}</h3>}
+    <div class="prose"><Content /></div>
+    {(tags.length > 0 || models.length > 0) && (
+      <div class="day-foot"><Meta tags={tags} models={models} /></div>
+    )}
+  </article>
+</li>

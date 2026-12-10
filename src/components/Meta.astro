@@ -1,0 +1,6 @@
+---
+interface Props { tags?: string[]; models?: string[] }
+const { tags = [], models = [] } = Astro.props;
+---
+{models.map((m) => <span class="chip model">{m}</span>)}
+{tags.map((t) => <a class="chip" href={`/tags/${t}/`}>#{t}</a>)}

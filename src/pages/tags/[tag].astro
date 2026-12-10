@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteDay from '../../components/NoteDay.astro';
+import ExperimentItem from '../../components/ExperimentItem.astro';
+import { getNotes, getExperiments, allTags, type Note, type Experiment } from '../../lib/log';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  const experiments = await getExperiments();
+  return allTags(notes, experiments).map(([tag]) => ({
+    params: { tag },
+    props: {
+      notes: notes.filter((n) => n.data.tags.includes(tag)),
+      experiments: experiments.filter((e) => e.data.tags.includes(tag)),
+    },
+  }));
+}
+interface Props { notes: Note[]; experiments: Experiment[] }
+const { tag } = Astro.params;
+const { notes, experiments } = Astro.props;
+---
+<Base title={`#${tag}`}>
+  <p class="meta" style="margin-top:1.5rem"><a href="/tags/">← all tags</a></p>
+  <h1>#{tag}</h1>
+  {experiments.length > 0 && (
+    <>
+      <div class="section-title"><h2>Experiments</h2></div>
+      <ul class="exp-list">{experiments.map((exp) => <ExperimentItem exp={exp} all={experiments} />)}</ul>
+    </>
+  )}
+  {notes.length > 0 && (
+    <>
+      <div class="section-title"><h2>Daily notes</h2></div>
+      <ol class="log">{notes.map((note) => <NoteDay note={note} />)}</ol>
+    </>
+  )}
+</Base>
