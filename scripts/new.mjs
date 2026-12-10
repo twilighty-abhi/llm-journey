@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage:
-//   npm run note -- [--date YYYY-MM-DD] [--title "..."] [--tags a,b] [--models x,y] [--body-file file.md | --body "text"]
+//   npm run note -- [--date YYYY-MM-DD] [--title "..."] [--summary "..."] [--tags a,b] [--models x,y] [--body-file file.md | --body "text"]
 //   npm run experiment -- --title "..." --summary "..." [--slug x] [--status running|worked|mixed|failed]
 //        [--hypothesis "..."] [--verdict "..."] [--tags a,b] [--models x,y] [--link url] [--order N] [--date YYYY-MM-DD] [--body-file f.md]
 // Notes: if a note for the date already exists, the body is APPENDED (tags/models merged), never overwritten.
@@ -50,7 +50,7 @@ if (kind === 'note') {
     fs.writeFileSync(file, `---\n${fm}\n---\n${m[2].trimEnd()}\n\n${body || stub}\n`);
     console.log(`Appended to ${path.relative(root, file)}`);
   } else {
-    const fm = ['---', args.title ? `title: ${q(args.title)}` : null, `tags: ${arr(tags)}`, `models: ${arr(models)}`, '---']
+    const fm = ['---', args.title ? `title: ${q(args.title)}` : null, args.summary ? `summary: ${q(args.summary)}` : null, `tags: ${arr(tags)}`, `models: ${arr(models)}`, '---']
       .filter(Boolean).join('\n');
     fs.writeFileSync(file, `${fm}\n\n${body || stub}\n`);
     console.log(`Created ${path.relative(root, file)}`);

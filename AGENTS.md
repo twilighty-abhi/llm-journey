@@ -25,6 +25,7 @@ Use a daily note for "here's what I did today". Add an experiment when something
 - Daily note body uses three `###` headings: **Tried**, **Saw**, **Next**. Omit one if empty. Failures and dead ends are as welcome as wins.
 - Experiment body uses `##` headings, typically **Setup**, **What happened**, **Takeaways**. Be free to add more.
 - `title` on a note is optional (only a short headline if the user gave one).
+- Every note gets a `summary` (1-2 plain sentences, built only from what the user wrote). Lists show the summary; the full note opens on its own page. Pass `--summary` to the CLI.
 - Tags: lowercase, hyphenated, reuse existing ones (`grep -h "^tags" src/content -r`). Models: names as the user wrote them.
 - Experiment `status`: `running` (still going), `worked`, `mixed`, `failed`. `verdict` is one line.
 - Images: put files in `public/img/` and reference as `![alt](/img/name.png)`. Code blocks need a language fence.
@@ -32,7 +33,7 @@ Use a daily note for "here's what I did today". Add an experiment when something
 ## Automatic on every build (no action needed when adding entries)
 
 - Social share card (`/og/...png`), Open Graph/Twitter tags, JSON-LD, sitemap, `robots.txt`, `llms.txt` and `llms-full.txt` are all generated from the content. A new entry gets its own card and sitemap entry automatically.
-- Keep `summary` (experiments) and the first line of a note meaningful: they become the search/social description.
+- Keep `summary` (experiments and notes) meaningful: they become the search/social description.
 
 ## Frontmatter reference
 
@@ -40,6 +41,7 @@ Note:
 ```yaml
 ---
 title: "optional headline"
+summary: "1-2 sentence brief shown in lists"
 tags: ["claude-code"]
 models: ["Claude Code"]
 ---

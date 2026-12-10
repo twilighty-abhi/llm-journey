@@ -5,6 +5,11 @@ export const SITE = {
   author: 'Abhiram N J',
   description: 'Lab notebook of LLM experiments: hypotheses, runs, results, and the failures too.',
   timeZone: 'Asia/Kolkata',
+  // Fill these in and the buttons on /why/ appear. Leave empty to hide them.
+  support: {
+    coffee: 'https://buymeacoffee.com/abhiramnj', // donation link
+    twitter: 'https://x.com/TwilightyAbhi', // Twitter/X profile URL
+  },
 };
 
 export type Note = CollectionEntry<'notes'>;
@@ -36,6 +41,14 @@ export function tally(experiments: Experiment[]) {
   const t = { running: 0, worked: 0, mixed: 0, failed: 0 };
   for (const e of experiments) t[e.data.status]++;
   return t;
+}
+
+/** Brief shown in lists: the `summary` field, else the first line of the note, plain text. */
+export function noteSummary(note: Note, max = 220): string {
+  if (note.data.summary) return note.data.summary;
+  const line = (note.body ?? '').split('\n').map((l) => l.trim()).find((l) => l && !l.startsWith('#')) ?? '';
+  const text = line.replace(/^[-*\d.]+\s+/, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '');
+  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 }
 
 export const toDate = (day: string) => new Date(`${day}T00:00:00Z`);

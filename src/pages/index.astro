@@ -42,7 +42,7 @@ const RECENT_EXPERIMENTS = 3;
   </div>
   {notes.length === 0 ? <p class="empty">No notes yet.</p> : (
     <ol class="log">
-      {notes.slice(0, RECENT_DAYS).map((note) => <NoteDay note={note} />)}
+      {notes.slice(0, RECENT_DAYS).map((note) => <NoteDay note={note} brief />)}
     </ol>
   )}
 

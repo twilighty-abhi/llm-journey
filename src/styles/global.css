@@ -174,3 +174,11 @@ html[data-theme='light'] { color-scheme: light; }
 .share button.chip { font: inherit; font-family: var(--mono); font-size: 0.72rem; background: none; cursor: pointer; }
 .share button.chip:hover { color: var(--accent); border-color: var(--accent); }
 .share [hidden] { display: none; }
+
+/* Daily note brief (lists) */
+.day-title a { text-decoration: none; }
+.day-title a:hover { color: var(--accent); }
+.day-summary { margin: 0.1rem 0 0.5rem; color: var(--muted); font-size: 1.02rem; line-height: 1.6; }
+.day-more { margin: 0 0 0.2rem; font: 0.78rem var(--mono); }
+.day-more a { color: var(--accent); text-decoration: none; }
+.day-more a:hover { text-decoration: underline; }

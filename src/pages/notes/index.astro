@@ -17,7 +17,7 @@ for (const n of notes) {
   {[...months].map(([month, days]) => (
     <section>
       <h2 class="month">{fmtDay(`${month}-01`, { day: undefined, month: 'long' })}</h2>
-      <ol class="log">{days.map((note) => <NoteDay note={note} />)}</ol>
+      <ol class="log">{days.map((note) => <NoteDay note={note} brief />)}</ol>
     </section>
   ))}
 </Base>

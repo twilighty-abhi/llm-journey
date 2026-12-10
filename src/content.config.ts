@@ -7,6 +7,7 @@ const notes = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/notes' }),
   schema: z.object({
     title: z.string().optional(), // optional one-line headline for the day
+    summary: z.string().optional(), // 1-2 sentence brief shown in lists; the full note opens on its own page
     tags: z.array(z.string()).default([]),
     models: z.array(z.string()).default([]), // models / tools touched that day
   }),

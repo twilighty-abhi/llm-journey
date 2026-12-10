@@ -4,7 +4,7 @@ export const AUTHOR = {
   '@type': 'Person',
   name: SITE.author,
   url: 'https://abhiramnj.com',
-  sameAs: ['https://github.com/twilighty-abhi'],
+  sameAs: ['https://github.com/twilighty-abhi', 'https://x.com/TwilightyAbhi'],
 };
 
 export const abs = (path: string, site: URL | string) => new URL(path, site).href;

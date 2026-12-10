@@ -31,7 +31,7 @@ const { notes, experiments } = Astro.props;
   {notes.length > 0 && (
     <>
       <div class="section-title"><h2>Daily notes</h2></div>
-      <ol class="log">{notes.map((note) => <NoteDay note={note} />)}</ol>
+      <ol class="log">{notes.map((note) => <NoteDay note={note} brief />)}</ol>
     </>
   )}
 </Base>

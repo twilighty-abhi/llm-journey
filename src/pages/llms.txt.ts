@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getNotes, getExperiments, fmtDay, expNumber, STATUS, SITE } from '../lib/log';
+import { getNotes, getExperiments, fmtDay, expNumber, noteSummary, STATUS, SITE } from '../lib/log';
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -34,8 +34,8 @@ export const GET: APIRoute = async ({ site }) => {
   out.push('## Daily notes', '');
   if (notes.length === 0) out.push('No daily notes yet.');
   for (const n of notes) {
-    const label = clean(n.data.title ?? '') || firstLine(n.body) || 'Daily note';
-    out.push(`- [${fmtDay(n.id)}: ${label}](${u(`/notes/${n.id}/`)})`);
+    const label = clean(n.data.title ?? '') || 'Daily note';
+    out.push(`- [${fmtDay(n.id)}: ${label}](${u(`/notes/${n.id}/`)}): ${clean(noteSummary(n))}`);
   }
   out.push('');
 

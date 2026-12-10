@@ -1,9 +1,10 @@
 import rss from '@astrojs/rss';
-import { getNotes, getExperiments, fmtDay, toDate, SITE } from '../lib/log';
+import { getNotes, getExperiments, fmtDay, toDate, noteSummary, SITE } from '../lib/log';
 
 export async function GET(context) {
   const notes = (await getNotes()).map((n) => ({
     title: n.data.title ?? `Notes, ${fmtDay(n.id)}`,
+    description: noteSummary(n),
     pubDate: toDate(n.id),
     link: `/notes/${n.id}/`,
     categories: n.data.tags,

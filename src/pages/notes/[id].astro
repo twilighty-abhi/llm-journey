@@ -4,7 +4,7 @@ import NoteDay from '../../components/NoteDay.astro';
 import Share from '../../components/Share.astro';
 import { article, breadcrumbs } from '../../lib/seo';
 import { toDate } from '../../lib/log';
-import { getNotes, fmtDay, type Note } from '../../lib/log';
+import { getNotes, fmtDay, noteSummary, type Note } from '../../lib/log';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 interface Props { note: Note; newer?: Note; older?: Note }
 const { note, newer, older } = Astro.props;
 const label = fmtDay(note.id, { weekday: 'long' });
-const blurb = (note.body ?? '').split('\n').find((l) => l.trim() && !l.startsWith('#'))?.replace(/[*_`\[\]]/g, '').slice(0, 160);
+const blurb = noteSummary(note, 160);
 const pageTitle = note.data.title ? `${note.data.title} (${fmtDay(note.id)})` : label;
 const path = `/notes/${note.id}/`;
 const image = `/og/notes/${note.id}.png`;

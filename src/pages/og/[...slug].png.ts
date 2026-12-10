@@ -1,5 +1,5 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getNotes, getExperiments, expNumber, fmtDay, STATUS } from '../../lib/log';
+import { noteSummary, getNotes, getExperiments, expNumber, fmtDay, STATUS } from '../../lib/log';
 import { renderCard, STATUS_COLOR, type CardInput } from '../../lib/og';
 
 export const getStaticPaths = (async () => {
@@ -21,7 +21,7 @@ export const getStaticPaths = (async () => {
     const date = fmtDay(n.id);
     paths.push({
       params: { slug: `notes/${n.id}` },
-      props: { card: { kicker: `DAILY NOTE · ${date}`, title: n.data.title?.trim() || `Daily note, ${date}` } },
+      props: { card: { kicker: `DAILY NOTE · ${date}`, title: n.data.title?.trim() || `Daily note, ${date}`, body: noteSummary(n, 180) } },
     });
   }
 
